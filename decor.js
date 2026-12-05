@@ -372,7 +372,7 @@ const DECOR_DATA = [
 
        {
         id: "cat-12",
-        name: "Роза орнаежвая",
+        name: "Роза оранжевая",
         price: 20,
         category: "cat",
         src: "assets/ВД12.png"
