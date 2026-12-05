@@ -1,3 +1,4 @@
+
 // ============================================================
 // КАТЕГОРИИ ДЕКОРА
 
@@ -34,31 +35,22 @@ const state = {
 
 
 const baseImage = document.getElementById("baseImage");
-
 const basePreview = document.getElementById("basePreview");
-
 const layers = document.getElementById("layers");
 
 const skyUnderLayer = document.getElementById("skyUnderLayer");
-
 const skyOverlayLayer = document.getElementById("skyOverlayLayer");
 
 const categories = document.getElementById("categories");
-
-const selectedNames =
-  document.getElementById("selectedNames");
-
-const totalPrice =
-  document.getElementById("totalPrice");
+const selectedNames = document.getElementById("selectedNames");
+const totalPrice = document.getElementById("totalPrice");
 
 
 // ============================================================
 // ПОЛУЧЕНИЕ ДЕКОРА
 
 function allDecor() {
-
   return DECOR_DATA;
-
 }
 
 
@@ -109,7 +101,6 @@ function renderCategories() {
 
     if (body) {
       const category = section.dataset.category;
-
       categoryScroll[category] = body.scrollTop;
     }
 
@@ -123,8 +114,7 @@ function renderCategories() {
 
   for (const [category, title] of CATEGORY_ORDER) {
 
-    const section =
-      document.createElement("section");
+    const section = document.createElement("section");
 
     section.className =
       "category" +
@@ -140,8 +130,7 @@ function renderCategories() {
     // --------------------------------------------------------
     // ЗАГОЛОВОК
 
-    const head =
-      document.createElement("button");
+    const head = document.createElement("button");
 
     head.className = "category-head";
 
@@ -151,71 +140,52 @@ function renderCategories() {
     `;
 
 
-    head.addEventListener(
-      "click",
-      () => {
+    head.addEventListener("click", () => {
 
-        if (state.open.has(category)) {
-          state.open.delete(category);
-        } else {
-          state.open.add(category);
-        }
-
-        renderCategories();
-
+      if (state.open.has(category)) {
+        state.open.delete(category);
+      } else {
+        state.open.add(category);
       }
-    );
+
+      renderCategories();
+
+    });
 
 
     // --------------------------------------------------------
     // СОДЕРЖИМОЕ
 
-    const body =
-      document.createElement("div");
+    const body = document.createElement("div");
 
     body.className = "category-body";
 
-
-    const items =
-      getCategoryItems(category);
+    const items = getCategoryItems(category);
 
 
     if (!items.length) {
 
-      body.innerHTML =
-        `<div class="empty">Пока пусто</div>`;
+      body.innerHTML = `<div class="empty">Пока пусто</div>`;
 
     } else {
 
       for (const item of items) {
 
-        const button =
-          document
-            .getElementById("itemTemplate")
-            .content
-            .firstElementChild
-            .cloneNode(true);
+        const button = document
+          .getElementById("itemTemplate")
+          .content
+          .firstElementChild
+          .cloneNode(true);
 
 
-        button.querySelector(
-          ".item-name"
-        ).textContent = item.name;
+        button.querySelector(".item-name").textContent = item.name;
 
-
-        button.querySelector(
-          ".item-price"
-        ).textContent =
+        button.querySelector(".item-price").textContent =
           `${item.price} жемчужин`;
 
+        button.querySelector(".item-thumb").src = item.src;
 
-        button.querySelector(
-          ".item-thumb"
-        ).src = item.src;
-
-
-        button.querySelector(
-          ".item-thumb"
-        ).alt = item.name;
+        button.querySelector(".item-thumb").alt = item.name;
 
 
         if (state.selected.has(item.id)) {
@@ -223,11 +193,7 @@ function renderCategories() {
         }
 
 
-        button.addEventListener(
-          "click",
-          () => selectDecor(item)
-        );
-
+        button.addEventListener("click", () => selectDecor(item));
 
         body.appendChild(button);
 
@@ -302,10 +268,7 @@ function selectDecor(item) {
 
       state.selected.clear();
 
-      state.selected.set(
-        item.id,
-        item
-      );
+      state.selected.set(item.id, item);
 
     }
 
@@ -314,44 +277,27 @@ function selectDecor(item) {
 
     else {
 
-      for (
-        const [id, selected] of state.selected
-      ) {
+      for (const [id, selected] of state.selected) {
 
-        if (
-          selected.category === "set"
-        ) {
-
+        if (selected.category === "set") {
           state.selected.delete(id);
-
         }
 
       }
 
-      if (
-        isLayerCategory(item.category)
-      ) {
+      if (isLayerCategory(item.category)) {
 
-        for (
-          const [id, selected] of state.selected
-        ) {
+        for (const [id, selected] of state.selected) {
 
-          if (
-            selected.category === item.category
-          ) {
-
+          if (selected.category === item.category) {
             state.selected.delete(id);
-
           }
 
         }
 
       }
 
-      state.selected.set(
-        item.id,
-        item
-      );
+      state.selected.set(item.id, item);
 
     }
 
@@ -362,9 +308,7 @@ function selectDecor(item) {
   // ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
 
   renderCategories();
-
   renderCanvas();
-
   renderInfo();
 
 }
@@ -378,77 +322,84 @@ function renderCanvas() {
   layers.innerHTML = "";
 
 
+  // ==========================================================
+  // ВЫБОР НЕБА
 
- if (selectedSky) {
+  const selectedSky = [...state.selected.values()].find(item => {
 
-  skyUnderLayer.src =
-    `assets/${skyName} вниз.png`;
+    return (
+      item.category === "plan" &&
+      /^небо\s*-\s*[123]$/i.test(
+        String(item.name || "").trim()
+      )
+    );
 
-  skyOverlayLayer.src =
-    `assets/${skyName} поверх.png`;
-
-  skyUnderLayer.style.display = "block";
-
-  skyOverlayLayer.style.display = "block";
-
-} else {
-
-  skyUnderLayer.style.display = "none";
-
-  skyOverlayLayer.style.display = "none";
-
-}
+  });
 
 
-  const ordered =
-    [...state.selected.values()]
-      .filter(
-        item =>
-          isLayerCategory(item.category)
-      );
+  // ==========================================================
+  // ИНДИВИДУАЛЬНЫЕ ИЗОБРАЖЕНИЯ НЕБА
+
+  if (selectedSky) {
+
+    const skyName = String(selectedSky.name).trim();
+
+    skyUnderLayer.src =
+      `assets/${skyName} вниз.png`;
+
+    skyOverlayLayer.src =
+      `assets/${skyName} поверх.png`;
+
+    skyUnderLayer.style.display = "block";
+    skyOverlayLayer.style.display = "block";
+
+  } else {
+
+    skyUnderLayer.style.display = "none";
+    skyOverlayLayer.style.display = "none";
+
+  }
+
+
+  // ==========================================================
+  // ОБЫЧНЫЙ ДЕКОР
+
+  const ordered = [...state.selected.values()]
+    .filter(item => isLayerCategory(item.category));
 
 
   // Порядок слоёв
 
   const z = {
-
     plan: 20,
     near: 30,
     cat: 40,
     far: 50
-
   };
 
 
   ordered.sort(
-    (a, b) =>
-      z[a.category] -
-      z[b.category]
+    (a, b) => z[a.category] - z[b.category]
   );
 
 
   // ----------------------------------------------------------
-  // ОБЫЧНЫЙ ДЕКОР
+  // ОТРИСОВКА ОБЫЧНОГО ДЕКОРА
 
   ordered.forEach(item => {
 
-    const img =
-      document.createElement("img");
+    const img = document.createElement("img");
 
     img.className = "decor-layer";
 
     img.src = item.src;
-
     img.alt = item.name;
 
-    img.style.zIndex =
-      z[item.category];
+    img.style.zIndex = z[item.category];
 
 
     img.onerror = () => {
-
       img.style.display = "none";
-
     };
 
 
@@ -460,33 +411,25 @@ function renderCanvas() {
   // ----------------------------------------------------------
   // СЕТ
 
-  const set =
-    [...state.selected.values()]
-      .find(
-        item =>
-          item.category === "set"
-      );
+  const set = [...state.selected.values()].find(
+    item => item.category === "set"
+  );
 
 
   if (set) {
 
-    const img =
-      document.createElement("img");
+    const img = document.createElement("img");
 
-    img.className =
-      "decor-layer";
+    img.className = "decor-layer";
 
     img.src = set.src;
-
     img.alt = set.name;
 
     img.style.zIndex = 100;
 
 
     img.onerror = () => {
-
       img.style.display = "none";
-
     };
 
 
@@ -510,8 +453,7 @@ function renderInfo() {
 
   if (!items.length) {
 
-    selectedNames.innerHTML =
-      "Ничего не выбрано";
+    selectedNames.innerHTML = "Ничего не выбрано";
 
     totalPrice.textContent = "0";
 
@@ -527,24 +469,19 @@ function renderInfo() {
 
   for (const [category, title] of CATEGORY_ORDER) {
 
-    const categoryItems =
-      items.filter(
-        item => item.category === category
-      );
+    const categoryItems = items.filter(
+      item => item.category === category
+    );
 
 
     for (const item of categoryItems) {
 
-      const row =
-        document.createElement("div");
+      const row = document.createElement("div");
 
-      row.className =
-        "selected-decor-row";
-
+      row.className = "selected-decor-row";
 
       row.textContent =
         `${title} — ${item.name} (${item.price})`;
-
 
       selectedNames.appendChild(row);
 
@@ -556,12 +493,10 @@ function renderInfo() {
   // ----------------------------------------------------------
   // ОБЩАЯ СТОИМОСТЬ
 
-  totalPrice.textContent =
-    items.reduce(
-      (sum, item) =>
-        sum + Number(item.price || 0),
-      0
-    );
+  totalPrice.textContent = items.reduce(
+    (sum, item) => sum + Number(item.price || 0),
+    0
+  );
 
 }
 
@@ -580,14 +515,10 @@ function setBase(src, label = "Плашка 1") {
 
   basePreview.innerHTML = "";
 
-
-  const img =
-    document.createElement("img");
+  const img = document.createElement("img");
 
   img.src = src;
-
   img.alt = label;
-
 
   basePreview.appendChild(img);
 
@@ -599,87 +530,67 @@ function setBase(src, label = "Плашка 1") {
 
 document
   .getElementById("baseInput")
-  .addEventListener(
-    "change",
-    event => {
+  .addEventListener("change", event => {
 
-      const file =
-        event.target.files?.[0];
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      return;
+    }
 
 
-      if (!file) {
-        return;
-      }
+    if (file.type !== "image/png") {
 
+      alert("Основа должна быть PNG.");
+
+      event.target.value = "";
+
+      return;
+
+    }
+
+
+    const url = URL.createObjectURL(file);
+
+    const img = new Image();
+
+
+    img.onload = () => {
 
       if (
-        file.type !==
-        "image/png"
+        img.naturalWidth !== 621 ||
+        img.naturalHeight !== 381
       ) {
 
-        alert(
-          "Основа должна быть PNG."
-        );
-
-        event.target.value = "";
-
-        return;
-
-      }
-
-
-      const url =
-        URL.createObjectURL(file);
-
-
-      const img =
-        new Image();
-
-
-      img.onload = () => {
-
-        if (
-          img.naturalWidth !== 621 ||
-          img.naturalHeight !== 381
-        ) {
-
-          alert(
-            "Размер плашки должен быть ровно 621×381 px."
-          );
-
-          URL.revokeObjectURL(url);
-
-          event.target.value = "";
-
-          return;
-
-        }
-
-        setBase(
-          url,
-          file.name
-        );
-
-      };
-
-
-      img.onerror = () => {
-
-        alert(
-          "Не удалось загрузить изображение."
-        );
+        alert("Размер плашки должен быть ровно 621×381 px.");
 
         URL.revokeObjectURL(url);
 
         event.target.value = "";
 
-      };
+        return;
+
+      }
+
+      setBase(url, file.name);
+
+    };
 
 
-      img.src = url;
+    img.onerror = () => {
 
-    }
-  );
+      alert("Не удалось загрузить изображение.");
+
+      URL.revokeObjectURL(url);
+
+      event.target.value = "";
+
+    };
+
+
+    img.src = url;
+
+  });
 
 
 // ============================================================
@@ -687,20 +598,15 @@ document
 
 document
   .getElementById("resetBtn")
-  .addEventListener(
-    "click",
-    () => {
+  .addEventListener("click", () => {
 
-      state.selected.clear();
+    state.selected.clear();
 
-      renderCategories();
+    renderCategories();
+    renderCanvas();
+    renderInfo();
 
-      renderCanvas();
-
-      renderInfo();
-
-    }
-  );
+  });
 
 
 // ============================================================
@@ -731,25 +637,5 @@ window.addEventListener("load", () => {
 
 
 renderCategories();
-
 renderCanvas();
-
 renderInfo();
-
-
-// ============================================================
-// ПЛАВНОЕ ПОЯВЛЕНИЕ
-
-window.addEventListener("load", () => {
-
-    requestAnimationFrame(() => {
-
-        requestAnimationFrame(() => {
-
-            document.body.classList.add("page-ready");
-
-        });
-
-    });
-
-});
