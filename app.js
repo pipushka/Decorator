@@ -32,9 +32,16 @@ const state = {
 
 };
 
+
 const baseImage = document.getElementById("baseImage");
+
 const basePreview = document.getElementById("basePreview");
+
 const layers = document.getElementById("layers");
+
+const skyUnderLayer = document.getElementById("skyUnderLayer");
+
+const skyOverlayLayer = document.getElementById("skyOverlayLayer");
 
 const categories = document.getElementById("categories");
 
@@ -83,9 +90,34 @@ function isLayerCategory(category) {
 
 
 // ============================================================
-// ОТРИСОВКА КАТЕГОРИЙ
+// ОТРИСОВКА КАТЕГОРИЙ С СОХРАНЕНИЕМ ПРОКРУТКИ
 
 function renderCategories() {
+
+  const pageScroll = window.scrollY;
+  const rightPanel = categories.closest(".right-panel");
+
+  const panelScroll = rightPanel
+    ? rightPanel.scrollTop
+    : 0;
+
+  const categoryScroll = {};
+
+  categories.querySelectorAll(".category").forEach(section => {
+
+    const body = section.querySelector(".category-body");
+
+    if (body) {
+      const category = section.dataset.category;
+
+      categoryScroll[category] = body.scrollTop;
+    }
+
+  });
+
+
+  // ----------------------------------------------------------
+  // ПЕРЕРИСОВКА
 
   categories.innerHTML = "";
 
@@ -101,6 +133,8 @@ function renderCategories() {
           ? " open"
           : ""
       );
+
+    section.dataset.category = category;
 
 
     // --------------------------------------------------------
@@ -122,13 +156,9 @@ function renderCategories() {
       () => {
 
         if (state.open.has(category)) {
-
           state.open.delete(category);
-
         } else {
-
           state.open.add(category);
-
         }
 
         renderCategories();
@@ -189,9 +219,7 @@ function renderCategories() {
 
 
         if (state.selected.has(item.id)) {
-
           button.classList.add("selected");
-
         }
 
 
@@ -213,6 +241,37 @@ function renderCategories() {
     categories.appendChild(section);
 
   }
+
+
+  // ----------------------------------------------------------
+  // ВОССТАНАВЛИВАЕМ ПРОКРУТКУ ПОСЛЕ ПЕРЕРИСОВКИ
+
+  requestAnimationFrame(() => {
+
+    if (rightPanel) {
+      rightPanel.scrollTop = panelScroll;
+    }
+
+    categories.querySelectorAll(".category").forEach(section => {
+
+      const body = section.querySelector(".category-body");
+
+      if (!body) return;
+
+      const category = section.dataset.category;
+
+      if (category in categoryScroll) {
+        body.scrollTop = categoryScroll[category];
+      }
+
+    });
+
+    window.scrollTo({
+      top: pageScroll,
+      behavior: "instant"
+    });
+
+  });
 
 }
 
@@ -310,12 +369,35 @@ function selectDecor(item) {
 
 }
 
+
 // ============================================================
 // ОТРИСОВКА ПЛАШКИ
 
 function renderCanvas() {
 
   layers.innerHTML = "";
+
+
+
+ if (selectedSky) {
+
+  skyUnderLayer.src =
+    `assets/${skyName} вниз.png`;
+
+  skyOverlayLayer.src =
+    `assets/${skyName} поверх.png`;
+
+  skyUnderLayer.style.display = "block";
+
+  skyOverlayLayer.style.display = "block";
+
+} else {
+
+  skyUnderLayer.style.display = "none";
+
+  skyOverlayLayer.style.display = "none";
+
+}
 
 
   const ordered =
@@ -327,6 +409,7 @@ function renderCanvas() {
 
 
   // Порядок слоёв
+
   const z = {
 
     plan: 20,
@@ -481,6 +564,8 @@ function renderInfo() {
     );
 
 }
+
+
 // ============================================================
 // УСТАНОВКА ОСНОВЫ
 
@@ -508,6 +593,7 @@ function setBase(src, label = "Плашка 1") {
 
 }
 
+
 // ============================================================
 // ЗАГРУЗКА СОБСТВЕННОЙ ОСНОВЫ
 
@@ -524,6 +610,7 @@ document
       if (!file) {
         return;
       }
+
 
       if (
         file.type !==
@@ -607,11 +694,14 @@ document
       state.selected.clear();
 
       renderCategories();
+
       renderCanvas();
+
       renderInfo();
 
     }
   );
+
 
 // ============================================================
 // ПЕРВОНАЧАЛЬНОЕ СОСТОЯНИЕ
@@ -620,6 +710,7 @@ setBase(
   "assets/плашка1.png",
   "Плашка 1"
 );
+
 
 // ============================================================
 // ПЛАВНОЕ ПОЯВЛЕНИЕ ИНТЕРФЕЙСА
@@ -638,9 +729,13 @@ window.addEventListener("load", () => {
 
 });
 
+
 renderCategories();
+
 renderCanvas();
+
 renderInfo();
+
 
 // ============================================================
 // ПЛАВНОЕ ПОЯВЛЕНИЕ
