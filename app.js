@@ -7,9 +7,9 @@ const CATEGORY_ORDER = [
   ["near", "Ближняя ветка"],
   ["cat", "На коте"],
   ["plan", "Общий план"],
+  ["sky", "Небо"],
   ["set", "Сеты"]
 ];
-
 
 // ============================================================
 // СОСТОЯНИЕ
@@ -24,12 +24,13 @@ const state = {
 
   // открытые категории
   open: new Set([
-    "far",
-    "near",
-    "cat",
-    "plan",
-    "set"
-  ])
+  "far",
+  "near",
+  "cat",
+  "plan",
+  "sky",
+  "set"
+])
 
 };
 
@@ -70,16 +71,14 @@ function getCategoryItems(category) {
 // СЛОИ И КАТЕГОРИЯ
 
 function isLayerCategory(category) {
-
   return [
     "plan",
+    "sky",
     "near",
     "cat",
     "far"
   ].includes(category);
-
 }
-
 
 // ============================================================
 // ОТРИСОВКА КАТЕГОРИЙ С СОХРАНЕНИЕМ ПРОКРУТКИ
@@ -328,7 +327,7 @@ function renderCanvas() {
   const selectedSky = [...state.selected.values()].find(item => {
 
     return (
-      item.category === "plan" &&
+     item.category === "sky" &&
       /^небо\s*-\s*[123]$/i.test(
         String(item.name || "").trim()
       )
@@ -364,18 +363,21 @@ function renderCanvas() {
   // ==========================================================
   // ОБЫЧНЫЙ ДЕКОР
 
-  const ordered = [...state.selected.values()]
-    .filter(item => isLayerCategory(item.category));
-
-
+const ordered = [...state.selected.values()]
+  .filter(item =>
+    isLayerCategory(item.category) &&
+    item.category !== "sky"
+  );
+  
   // Порядок слоёв
 
   const z = {
-    plan: 20,
-    near: 30,
-    cat: 40,
-    far: 50
-  };
+  plan: 20,
+  sky: 20,
+  near: 30,
+  cat: 40,
+  far: 50
+};
 
 
   ordered.sort(
