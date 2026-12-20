@@ -207,7 +207,7 @@ const DECOR_DATA = [
     // ========================================================
 
    {
-        id: "near-10",
+        id: "near-1",
         name: "Лимитированный. Новогодние рисунки",
         price: 20,
         category: "near",
@@ -215,7 +215,7 @@ const DECOR_DATA = [
     },
     
     {
-        id: "near-1",
+        id: "near-2",
         name: "Царапины",
         price: 20,
         category: "near",
@@ -223,7 +223,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "near-2",
+        id: "near-3",
         name: "Мох",
         price: 20,
         category: "near",
@@ -231,7 +231,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "near-3",
+        id: "near-4",
         name: "Лозы",
         price: 20,
         category: "near",
@@ -239,7 +239,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "near-4",
+        id: "near-5",
         name: "Лозы с цветами",
         price: 20,
         category: "near",
@@ -247,7 +247,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "near-5",
+        id: "near-6",
         name: "Лозы с розами",
         price: 30,
         category: "near",
@@ -255,7 +255,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "near-6",
+        id: "near-7",
         name: "Необычные грибочки-1",
         price: 20,
         category: "near",
@@ -263,7 +263,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "near-7",
+        id: "near-8",
         name: "Необычные грибочки-2",
         price: 20,
         category: "near",
@@ -271,7 +271,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "near-8",
+        id: "near-9",
         name: "Необычные грибочки-3",
         price: 20,
         category: "near",
@@ -279,7 +279,7 @@ const DECOR_DATA = [
     },
 
     {
-        id: "near-9",
+        id: "near-10",
         name: "Грибы",
         price: 20,
         category: "near",
@@ -291,7 +291,7 @@ const DECOR_DATA = [
     // ========================================================
 
       {
-        id: "cat-26",
+        id: "cat-1",
         name: "Лимитированный. Венок",
         price: 20,
         category: "cat",
@@ -299,7 +299,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-25",
+        id: "cat-2",
         name: "Лимитированный. Рожки оленя",
         price: 20,
         category: "cat",
@@ -307,7 +307,7 @@ const DECOR_DATA = [
     },
 
     {
-        id: "cat-1",
+        id: "cat-3",
         name: "Венок-1",
         price: 20,
         category: "cat",
@@ -315,7 +315,7 @@ const DECOR_DATA = [
     },
 
    {
-        id: "cat-2",
+        id: "cat-4",
         name: "Венок-2",
         price: 20,
         category: "cat",
@@ -323,7 +323,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "cat-3",
+        id: "cat-5",
         name: "Венок-3",
         price: 20,
         category: "cat",
@@ -331,7 +331,7 @@ const DECOR_DATA = [
     },
 
          {
-        id: "cat-4",
+        id: "cat-6",
         name: "Заколка-1",
         price: 20,
         category: "cat",
@@ -339,7 +339,7 @@ const DECOR_DATA = [
     },
 
        {
-        id: "cat-5",
+        id: "cat-7",
         name: "Заколка-2",
         price: 20,
         category: "cat",
@@ -347,7 +347,7 @@ const DECOR_DATA = [
     },
 
        {
-        id: "cat-6",
+        id: "cat-8",
         name: "Заколка-3",
         price: 20,
         category: "cat",
@@ -355,7 +355,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "cat-7",
+        id: "cat-9",
         name: "Заколка-4",
         price: 20,
         category: "cat",
@@ -363,7 +363,7 @@ const DECOR_DATA = [
     },
 
     {
-        id: "cat-8",
+        id: "cat-10",
         name: "Заколка-5",
         price: 20,
         category: "cat",
@@ -371,7 +371,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-9",
+        id: "cat-11",
         name: "Роза красная",
         price: 20,
         category: "cat",
@@ -379,7 +379,7 @@ const DECOR_DATA = [
     },
 
        {
-        id: "cat-10",
+        id: "cat-12",
         name: "Роза синяя",
         price: 20,
         category: "cat",
@@ -387,7 +387,7 @@ const DECOR_DATA = [
     },
 
          {
-        id: "cat-11",
+        id: "cat-13",
         name: "Роза розовая",
         price: 20,
         category: "cat",
@@ -395,7 +395,7 @@ const DECOR_DATA = [
     },
 
        {
-        id: "cat-12",
+        id: "cat-14",
         name: "Роза орнаежвая",
         price: 20,
         category: "cat",
@@ -403,7 +403,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-13",
+        id: "cat-15",
         name: "Водоросли",
         price: 20,
         category: "cat",
@@ -411,7 +411,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "cat-14",
+        id: "cat-16",
         name: "Белочка-1",
         price: 20,
         category: "cat",
@@ -419,7 +419,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-15",
+        id: "cat-17",
         name: "Белочка-2",
         price: 20,
         category: "cat",
@@ -427,7 +427,7 @@ const DECOR_DATA = [
     },
 
        {
-        id: "cat-16",
+        id: "cat-18",
         name: "Воробушек",
         price: 20,
         category: "cat",
@@ -435,7 +435,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-17",
+        id: "cat-19",
         name: "Череп-1",
         price: 20,
         category: "cat",
@@ -443,7 +443,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-18",
+        id: "cat-20",
         name: "Череп-2",
         price: 20,
         category: "cat",
@@ -451,7 +451,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "cat-19",
+        id: "cat-21",
         name: "Шуба зверя",
         price: 20,
         category: "cat",
@@ -459,7 +459,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "cat-20",
+        id: "cat-22",
         name: "Ракушки-1",
         price: 20,
         category: "cat",
@@ -467,7 +467,7 @@ const DECOR_DATA = [
     },
 
     {
-        id: "cat-21",
+        id: "cat-23",
         name: "Ракушки-2",
         price: 20,
         category: "cat",
@@ -475,7 +475,7 @@ const DECOR_DATA = [
     },
 
     {
-        id: "cat-22",
+        id: "cat-24",
         name: "Коралл",
         price: 20,
         category: "cat",
@@ -483,7 +483,7 @@ const DECOR_DATA = [
     },
 
      {
-        id: "cat-23",
+        id: "cat-25",
         name: "Ожерелье из клыков",
         price: 20,
         category: "cat",
@@ -491,7 +491,7 @@ const DECOR_DATA = [
     },
 
       {
-        id: "cat-24",
+        id: "cat-26",
         name: "Переплетение перьев",
         price: 20,
         category: "cat",
@@ -503,7 +503,7 @@ const DECOR_DATA = [
     // ========================================================
 
 {
-        id: "plan-6",
+        id: "plan-1",
         name: "Лимитированный. Гирлянда",
         price: 20,
         category: "plan",
@@ -511,7 +511,7 @@ const DECOR_DATA = [
     },
     
     {
-        id: "plan-1",
+        id: "plan-2",
         name: "Цветы-1",
         price: 20,
         category: "plan",
@@ -573,7 +573,7 @@ const DECOR_DATA = [
     // ========================================================
 
      {
-        id: "set-2",
+        id: "set-1",
         name: "Лимитированный. Сугробики",
         price: 40,
         category: "set",
@@ -581,7 +581,7 @@ const DECOR_DATA = [
     }
 
     {
-        id: "set-1",
+        id: "set-2",
         name: "Жабье царство",
         price: 40,
         category: "set",
