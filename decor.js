@@ -578,7 +578,7 @@ const DECOR_DATA = [
         price: 40,
         category: "set",
         src: "assets/НГдекор5.png"
-    }
+    },
 
     {
         id: "set-2",
