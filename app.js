@@ -1,4 +1,3 @@
-
 // =============================================================
 // КАТЕГОРИИ ДЕКОРА
 
@@ -16,8 +15,8 @@ const CATEGORY_ORDER = [
 
 const state = {
 
-  // база основа
-  base: "assets/плашка1.png",
+  // какая основа сейчас показана
+  baseKey: "withClone",
 
   // выбранный декор
   selected: new Map(),
@@ -35,6 +34,24 @@ const state = {
 };
 
 
+// ============================================================
+// ДВЕ ОСНОВЫ
+// buttonText — что написано на кнопке, пока видна эта основа
+
+const BASES = {
+  withClone: {
+    src: "assets/dekor1.png",
+    label: "С клоном",
+    buttonText: "Посмотреть без клона"
+  },
+  withoutClone: {
+    src: "assets/плашка1.png",
+    label: "Без клона",
+    buttonText: "Посмотреть с клоном"
+  }
+};
+
+const baseToggle = document.getElementById("baseToggle");
 const baseImage = document.getElementById("baseImage");
 const basePreview = document.getElementById("basePreview");
 const layers = document.getElementById("layers");
@@ -506,9 +523,7 @@ function renderInfo() {
 // ============================================================
 // УСТАНОВКА ОСНОВЫ
 
-function setBase(src, label = "Плашка 1") {
-
-  state.base = src;
+function setBase(src, label) {
 
   baseImage.src = src;
 
@@ -525,6 +540,33 @@ function setBase(src, label = "Плашка 1") {
   basePreview.appendChild(img);
 
 }
+
+
+// ============================================================
+// ПЕРЕКЛЮЧЕНИЕ ОСНОВЫ
+
+function showBase(key) {
+
+  state.baseKey = key;
+
+  const base = BASES[key];
+
+  setBase(base.src, base.label);
+
+  baseToggle.textContent = base.buttonText;
+
+}
+
+
+baseToggle.addEventListener("click", () => {
+
+  showBase(
+    state.baseKey === "withClone"
+      ? "withoutClone"
+      : "withClone"
+  );
+
+});
 
 
 // ============================================================
@@ -574,7 +616,10 @@ document
 
       }
 
-      setBase(url, file.name);
+      // свой окрас заменяет ту основу, которая сейчас на экране
+      BASES[state.baseKey].src = url;
+
+      showBase(state.baseKey);
 
     };
 
@@ -614,10 +659,7 @@ document
 // ============================================================
 // ПЕРВОНАЧАЛЬНОЕ СОСТОЯНИЕ
 
-setBase(
-  "assets/плашка1.png",
-  "Плашка 1"
-);
+showBase("withClone");
 
 
 // ============================================================

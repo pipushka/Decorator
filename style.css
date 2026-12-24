@@ -569,7 +569,8 @@ h1::before {
    ЗАГРУЗИТЬ
    ============================================================ */
 
-.upload-label {
+.upload-label,
+.base-toggle {
     position: relative;
 
     display: flex;
@@ -622,12 +623,21 @@ h1::before {
 }
 
 
-.upload-label:hover {
+.upload-label:hover,
+.base-toggle:hover {
     background:
         rgba(29, 52, 76, 0.88);
 
     border-color:
         var(--line-strong);
+}
+
+
+.base-toggle {
+    justify-content: center;
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
 }
 
 
